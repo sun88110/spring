@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yedam.app.mybatis.mapper.DeptMapper">
+	<select id="selectAll" resultType="DeptVO">
+		SELECT department_id
+				, department_name
+				, manager_id
+				, location_id
+		FROM departments
+		ORDER BY department_id
+	</select>
+	
+	<select id="selectInfo"
+	parameterType = "com.yedam.app.mybatis.service.DeptVO"
+	resultType="DeptVO">
+	SELECT department_id
+				, department_name
+				, manager_id
+				, location_id
+	FROM departments
+	WHERE department_id = #{departmentId}
+	</select>
+	
+	<insert id="insertInfo" parameterType="DeptVO">
+	INSERT INTO departments
+				(
+					department_id
+					, department_name
+					, manager_id
+					, location_id
+				)
+				VALUES
+				(
+				(SELECT MAX(department_id) + 1 FROM departments)
+				,#{departmentName}
+				,#{managerId}
+				,#{locationId}
+				)
+	</insert>
+	
+	<update id="updateInfo" parameterType="DeptVO">
+		UPDATE departments
+		SET
+			department_name = #{departmentName}
+			, manager_id = #{managerId}
+			WHERE department_id = #{departmentId}
+	</update>
+	
+	<delete id="deleteInfo" parameterType="int">
+		DELETE FROM departments
+		WHERE department_id = ${departmentId} 
+	</delete>	
+</mapper>
