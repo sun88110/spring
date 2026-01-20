@@ -4,8 +4,14 @@ import java.util.Date;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@AllArgsConstructor
+@NoArgsConstructor // Mybatis는 빌드업 패턴을 사용하지않음
+@Builder
 @Data
 public class EmpVO {
 	private Integer employeeId;

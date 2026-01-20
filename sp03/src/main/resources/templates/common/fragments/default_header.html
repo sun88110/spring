@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<div xmlns:th="https://www.thymeleaf.org/"
+	th:fragment="DefaultHeader">
+<nav class="nav">
+  <a class="nav-link active" aria-current="page" th:href="@{/empList}">사원전체조회</a>
+  <a class="nav-link" th:href="@{/empInsert}">사원등록</a>
+  <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+</nav>
+</div>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yedam.app.board.mapper.BoardMapper">
+	<!-- 전체조회 -->
+	<select id="selectAll" resultType="BoardVO"> <!-- 프로퍼타이즈에 있는 mybatis.type-aliases-package=com.yedam.app 참조 서로다른 클래스명이라도 
+			패키지명이 다르면 안됨 -->
+		Select bno
+			, title
+			, contents
+			, writer
+			, regdate
+			, up_date
+			, tmage
+		From board
+		ORDER by bno
+	</select>
+</mapper>
