@@ -21,5 +21,19 @@ public class BoardServiceImpl implements BoardService{
 	public List<BoardVO> findAll(){
 		return boardMapper.selectAll();
 	}
+
+	//게시글 상세조회
+	@Override
+	public BoardVO findByBno(BoardVO boardVO) {
+		return boardMapper.selectInfo(boardVO);
+	}
+
+	//게시글 등록
+	@Override
+	public int addInfo(BoardVO boardVO) {
+		int result = boardMapper.insertInfo(boardVO);
+		return result == 1 ? boardVO.getBno() : -1; //없으면 -1을 반환하는 indexOf
+	}
+	
 	
 }

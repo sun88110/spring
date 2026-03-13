@@ -1,0 +1,85 @@
+<!doctype html>
+<html
+  xmlns:th="https://www.thymeleaf.org/"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{common/layouts/default_layout}"
+  layout:fragment="Content"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title></title>
+  </head>
+  <body>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .querySelector('form[name="insertForm"]')
+          .addEventListener("submit", boardInsertAjax);
+      });
+
+      function boardInsertAjax(event) {
+        event.preventDefault();
+
+        const formTag = event.currentTarget;
+        // 1) 제목
+        let titleTag = formTag.querySelector('[name="title"]');
+        if (titleTag.value == "") {
+          alert("제목을 작성해주세요.");
+          titleTag.focus();
+          return;
+        }
+        // 2) 작성자
+        let writerTag = formTag.querySelector('[name="writer"]');
+        if (writerTag.value == "") {
+          alert("작성자를 작성해주세요.");
+          writerTag.focus();
+          return;
+        }
+        // 3) 작성일자
+        let regdateTage = formTag.querySelector('[name="regdate"]');
+        if (regdateTage.value == "") {
+          alert("작성일자를 작성해주세요.");
+          regdateTage.focus();
+          return;
+        }
+
+        alert("게시글을 등록했습니다");
+        formTag.submit();
+      }
+    </script>
+    <div class="container text-center">
+      <form name="insertForm" th:action="@{/boardInsert}" method="post">
+        <!-- name은 언젠가 쓸수도있음 -->
+        <h3>게시글 등록</h3>
+        <table class="table">
+          <tr>
+            <th>제목</th>
+            <td><input type="text" name="title" /></td>
+          </tr>
+          <tr>
+            <th>작성자</th>
+            <td><input type="text" name="writer" /></td>
+          </tr>
+          <tr>
+            <th>내용</th>
+            <td height="100px" width="200px">
+              <textarea name="contents"></textarea>
+            </td>
+          </tr>
+          <tr>
+            <th>첨부파일</th>
+            <td><input type="text" name="image" /></td>
+          </tr>
+          <tr>
+            <th>작성일자</th>
+            <!-- yyyy-MM-dd -->
+            <td><input type="date" name="regdate" /></td>
+          </tr>
+        </table>
+        <div>
+          <button type="submit">작성</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

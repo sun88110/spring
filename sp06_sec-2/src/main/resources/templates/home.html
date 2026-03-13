@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+    <head>
+        <title>Spring Security Example</title>
+    </head>
+    <body>
+        <h1>Welcome!</h1>
+
+        <p>Click <a th:href="@{/hello}">here</a> to see a greeting.</p>
+        
+            <!-- authorize 속성 -->
+    <div sec:authorize="isAnonymous()">로그인 전</div>
+    <div sec:authorize="isAuthenticated()">
+    	<form method="post" th:action="@{/logout}">
+    		<button>로그아웃</button>
+    	</form>
+    </div>
+    <div sec:authorize="hasRole('ROLE_ADMIN')">어드민 권한이 있으면</div>
+    <!-- #authentication 객체 이용하여 인증 시 사용된 객체에 대한 정보 -->
+    <input th:value="${#authentication.principal.username}" />
+    <input th:value="${#authentication.principal.userDTO.deptName}" />
+    </body>
+</html>

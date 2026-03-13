@@ -1,0 +1,33 @@
+package com.yedam.app.service;
+
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import com.yedam.app.mapper.UserMapper;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CustomUserDatailsService implements UserDetailsService {
+
+	private final UserMapper userMapper;
+	
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+		System.out.println("userDTO: start");
+		//단건조회
+		UserDTO userDTO = userMapper.getUser(username);
+		if(userDTO == null) {
+			throw new UsernameNotFoundException("id check");
+		}
+		System.out.println("userDTO: "+userDTO);
+		//List<GrantedAuthority> role = new ArrayList<>();
+		//userDTO.getRoles().forEach(r -> role.add(new SimpleGrantedAuthority(r.getRoleName()) ));
+		//return new User(userDTO.getLoginId(), userDTO.getPassword(), role );
+		return new CustomerUser(userDTO);
+	}
+
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yedam.app.board.mapper.BoardMapper">
+	<!-- 전체조회 -->
+	<select id="selectAll" resultType="BoardVO"> <!-- 프로퍼타이즈에 있는 mybatis.type-aliases-package=com.yedam.app 참조 서로다른 클래스명이라도 
+			패키지명이 다르면 안됨 -->
+		Select bno
+		, title
+		, contents
+		, writer
+		, regdate
+		, updateddate
+		, image
+		From board
+		ORDER by bno
+	</select>
+	<!-- 단건조회 -->
+	<select id="selectInfo" parameterType="BoardVO"
+		resultType="BoardVO">
+		SELECT bno
+		, title
+		, contents
+		, writer
+		, regdate
+		, updateddate
+		, image
+		From board
+		where bno = #{bno}
+	</select>
+	<!-- 등록 -->
+	<insert id="insertInfo" parameterType="BoardVO">
+		<selectKey keyProperty="bno"
+				   resultType="Integer"
+				   order="BEFORE">
+			SELECT NVL(MAX(bno) + 1, 1000)FROM board
+		</selectKey> <!-- selectKey는 등록과 수정에만 들어가기때문에 용도에 맞게 사용해야한다  keyProperty는 집어넣어야되는 field명, resultType은 타입-->
+		INSERT INTO board
+					(
+						bno
+						, title
+						, contents
+						, writer
+						, regdate
+						, image	
+					)
+					VALUES(
+						#{bno}
+						, #{title}
+						, #{contents}
+						, #{writer}
+						, #{regdate}
+						, #{image}
+					)
+	</insert>
+</mapper>
